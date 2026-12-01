@@ -736,10 +736,7 @@ class ReceiveFlowSerializer(serializers.Serializer):
         procedure = flow.procedure
 
         # BLOQUEAR SI ESTÁ VENCIDO
-        if procedure.is_expired:
-            raise serializers.ValidationError(
-                "Este trámite está bloqueado por fuera del plazo de finalización"
-            )
+
 
         # Debe estar enviado
         if flow.status != ProcedureFlow.SENT:
@@ -831,12 +828,7 @@ class DeriveFlowSerializer(serializers.Serializer):
 
         procedure = flow.procedure
 
-        # BLOQUEAR SI ESTÁ VENCIDO
-        if procedure.is_expired:
-            raise serializers.ValidationError(
-                "Este trámite está bloqueado por fuera del plazo de finalización"
-            )
-
+  
         # Debe estar recepcionado
         if flow.status != ProcedureFlow.RECEIVED:
             raise serializers.ValidationError("The procedure must be received before deriving")
@@ -993,11 +985,6 @@ class MassiveDeriveFlowSerializer(serializers.Serializer):
                     f"No puedes derivar el expediente {flow.id}"
                 )
 
-            if flow.procedure.is_expired:
-
-                raise serializers.ValidationError(
-                    f"El expediente {flow.procedure.code} está vencido"
-                )
 
             validated_flows.append(flow)
 
@@ -1083,10 +1070,6 @@ class FinalizeFlowSerializer(serializers.Serializer):
         procedure = flow.procedure
 
         # BLOQUEAR SI ESTÁ VENCIDO
-        if procedure.is_expired:
-            raise serializers.ValidationError(
-                "Este trámite está bloqueado por fuera del plazo de finalización"
-            )
 
         if flow.status != ProcedureFlow.RECEIVED:
             raise serializers.ValidationError("Only received procedures can be finalized")
@@ -1153,10 +1136,7 @@ class RejectFlowSerializer(serializers.Serializer):
         procedure = flow.procedure
 
         # BLOQUEAR SI ESTÁ VENCIDO
-        if procedure.is_expired:
-            raise serializers.ValidationError(
-                "Este trámite está bloqueado por fuera del plazo de finalización"
-            )
+ 
 
         # Solo se rechaza una rama SENT activa
         if flow.status != ProcedureFlow.SENT or not flow.is_active:
@@ -1217,11 +1197,7 @@ class ObservedFlowSerializer(serializers.Serializer):
         procedure = flow.procedure
 
         # BLOQUEAR SI ESTÁ VENCIDO
-        if procedure.is_expired:
-            raise serializers.ValidationError(
-                "Este trámite está bloqueado por fuera del plazo de finalización"
-            )
-
+    
         if flow.status != ProcedureFlow.RECEIVED:
             raise serializers.ValidationError("Only sent procedures can be observed")
 
@@ -1293,11 +1269,6 @@ class ResendObservedFlowSerializer(serializers.Serializer):
         procedure = flow.procedure
 
         # BLOQUEAR SI ESTÁ VENCIDO
-        if procedure.is_expired:
-            raise serializers.ValidationError(
-                "Este trámite está bloqueado por fuera del plazo de finalización"
-            )
-
 
         if flow.status != ProcedureFlow.OBSERVED:
             raise serializers.ValidationError(
@@ -1391,11 +1362,6 @@ class SubsanarFlowSerializer(serializers.Serializer):
 
       
         # BLOQUEAR SI ESTÁ VENCIDO
-        if procedure.is_expired:
-            raise serializers.ValidationError(
-                "Este trámite está bloqueado por fuera del plazo de finalización"
-            )
-
 
         # 🔒 Validación mínima
         if flow.status != ProcedureFlow.OBSERVED:

@@ -549,10 +549,6 @@ class CopyDecisionAPIView(APIView):
                 status=400
             )
 
-        if procedure.is_expired:
-
-            return Response({"error": "Este trámite está bloqueado por fuera del plazo de finalización"}, status=400 )
-
         if decision == "approved":
 
             flow.status = ProcedureFlow.RECEIVED
